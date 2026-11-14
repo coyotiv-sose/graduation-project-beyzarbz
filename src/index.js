@@ -1,6 +1,7 @@
 const ROLES = require('./constants/roles')
 const Branch = require('./models/Branch')
 const User = require('./models/User')
+const TaskService = require('./services/TaskService')
 
 console.log('Gastro Ops')
 
@@ -9,11 +10,13 @@ console.log('Gastro Ops')
 const branch = new Branch('Kennys Vienna', 'Vienna Austria')
 
 const admin = new User('Admin', ROLES.ADMIN, null)
+const taskService = new TaskService()
 
 const beyza = admin.createUser('Beyza', ROLES.BRANCH_MANAGER, branch)
 const kevin = admin.createUser('Kevin', ROLES.EMPLOYEE, branch)
 
-const branchTask = beyza.createTask(
+const branchTask = taskService.createTask(
+  beyza,
   'Kitchen Check',
   'Check the kitchen for cleanliness and organization.',
   '08:00',
@@ -22,7 +25,8 @@ const branchTask = beyza.createTask(
   branch
 )
 
-const branchTask2 = admin.createTask(
+const branchTask2 = taskService.createTask(
+  admin,
   'Inventory Check',
   'Check the inventory for stock levels and expiration dates.',
   '09:00',
@@ -37,9 +41,9 @@ console.log(
 )
 
 //Assigning tasks to users
-const assignedByBeyza = beyza.assignTask(branchTask, kevin)
-const assignedByAdmin = admin.assignTask(branchTask2, beyza)
-const assignedByKevin = kevin.assignTask(branchTask, beyza)
+const assignedByBeyza = taskService.assignTask(beyza, branchTask, kevin)
+const assignedByAdmin = taskService.assignTask(admin, branchTask2, beyza)
+const assignedByKevin = taskService.assignTask(kevin, branchTask, beyza)
 
 kevin.completeTask(branchTask)
 

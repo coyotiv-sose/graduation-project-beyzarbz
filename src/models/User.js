@@ -2,7 +2,6 @@ const TASK_STATUSES = require('../constants/task-statuses')
 const ROLES = require('../constants/roles')
 const Absence = require('./Absence')
 const Availability = require('./Availability')
-const Task = require('./Task')
 
 class User {
   constructor(name, role, branch) {
@@ -24,37 +23,6 @@ class User {
 
     console.log('You do not have permission to create a user.')
     return null
-  }
-
-  createTask(title, description, startTime, endTime, priority, selectedBranch) {
-    if (this.role === ROLES.ADMIN || (this.role === ROLES.BRANCH_MANAGER && this.branch === selectedBranch)) {
-      const newTask = new Task(title, description, startTime, endTime, priority, selectedBranch, this)
-      selectedBranch.tasks.push(newTask)
-      return newTask
-    }
-
-    console.log('You do not have permission to create a task for this branch.')
-    return null
-  }
-
-  assignTask(selectedTask, selectedUser) {
-    const isAdmin = this.role === ROLES.ADMIN
-
-    const isBranchManager =
-      this.role === ROLES.BRANCH_MANAGER && this.branch === selectedUser.branch && this.branch === selectedTask.branch
-
-    if (!isAdmin && !isBranchManager) {
-      console.log('You do not have permission to assign this task.')
-      return false
-    }
-
-    selectedTask.assignedTo = selectedUser
-
-    if (!selectedUser.tasks.includes(selectedTask)) {
-      selectedUser.tasks.push(selectedTask)
-    }
-
-    return true
   }
 
   completeTask(selectedTask) {

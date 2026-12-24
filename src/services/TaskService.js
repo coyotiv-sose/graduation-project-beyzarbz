@@ -1,9 +1,11 @@
 const ROLES = require('../constants/roles')
 const Task = require('../models/Task')
+const PermissionService = require('./PermissionService')
+const permissionService = new PermissionService()
 
 class TaskService {
   createTask(actor, title, description, startTime, endTime, priority, selectedBranch) {
-    if (actor.role === ROLES.ADMIN || (actor.role === ROLES.BRANCH_MANAGER && actor.branch === selectedBranch)) {
+    if (permissionService.canManageBranch(actor, selectedBranch)) {
       const newTask = new Task(title, description, startTime, endTime, priority, selectedBranch, actor)
       selectedBranch.tasks.push(newTask)
       return newTask

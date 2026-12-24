@@ -1,4 +1,3 @@
-const ROLES = require('../constants/roles')
 const Task = require('../models/Task')
 const PermissionService = require('./PermissionService')
 const permissionService = new PermissionService()
@@ -16,12 +15,8 @@ class TaskService {
   }
 
   assignTask(actor, selectedTask, selectedUser) {
-    const isAdmin = actor.role === ROLES.ADMIN
 
-    const isBranchManager =
-      actor.role === ROLES.BRANCH_MANAGER && actor.branch === selectedUser.branch && actor.branch === selectedTask.branch
-
-    if (!isAdmin && !isBranchManager) {
+    if (!(permissionService.canManageBranch(actor,selectedTask.branch) && permissionService.canManageBranch(actor , selectedUser.branch))) {
       console.log('You do not have permission to assign this task.')
       return false
     }

@@ -1,0 +1,6 @@
+@startuml Task States
+[*] --> Pending : createTask()
+Pending --> Assigned : assignTask()
+Assigned --> Completed : completeTask()
+Completed --> [*]
+@enduml

@@ -1,4 +1,6 @@
 const Task = require('../models/Task')
+const TASK_STATUSES = require('../constants/task-statuses')
+
 const PermissionService = require('./PermissionService')
 const permissionService = new PermissionService()
 
@@ -22,6 +24,7 @@ class TaskService {
     }
 
     selectedTask.assignedTo = selectedUser
+    selectedTask.status = TASK_STATUSES.ASSIGNED
 
     if (!selectedUser.tasks.includes(selectedTask)) {
       selectedUser.tasks.push(selectedTask)

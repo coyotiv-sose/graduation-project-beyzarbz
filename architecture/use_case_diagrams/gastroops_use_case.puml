@@ -1,0 +1,45 @@
+@startuml GastroOps Use Cases
+left to right direction
+skinparam Shadowing false
+
+
+
+actor "Admin" as admin
+actor "Branch Manager" as manager
+actor "Employee" as employee
+
+admin -|> manager
+manager -|> employee
+
+package "GastroOps" {
+  usecase "Create user" as UC1
+  usecase "Create task" as UC2
+  usecase "Assign task" as UC3
+  usecase "Complete task" as UC4
+  usecase "Request absence" as UC5
+  usecase "Approve absence" as UC6
+  usecase "Add availability" as UC7
+  usecase "Create branch" as UC8
+  usecase "Create shift plan" as UC9
+  usecase "Login" as UC10
+  usecase "Edit profile" as UC10a
+  usecase "Assign role" as UC11
+  usecase "View shift plan" as UC12
+
+}
+
+admin --> UC1
+admin --> UC11
+employee --> UC4
+admin --> UC8
+manager --> UC9
+manager --> UC6
+manager --> UC3
+manager --> UC2
+employee --> UC7
+employee --> UC5
+employee --> UC10
+employee --> UC10a
+employee --> UC12
+
+@enduml

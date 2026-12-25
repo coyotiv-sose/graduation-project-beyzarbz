@@ -1,5 +1,4 @@
 const TASK_STATUSES = require('../constants/task-statuses')
-const ROLES = require('../constants/roles')
 const Absence = require('./Absence')
 const Availability = require('./Availability')
 
@@ -14,16 +13,6 @@ class User {
     this.absences = []
   }
 
-  createUser(name, role, branch) {
-    if (this.role === ROLES.ADMIN) {
-      const newUser = new User(name, role, branch)
-      branch.users.push(newUser)
-      return newUser
-    }
-
-    console.log('You do not have permission to create a user.')
-    return null
-  }
 
   completeTask(selectedTask) {
     if (selectedTask.assignedTo === this) {

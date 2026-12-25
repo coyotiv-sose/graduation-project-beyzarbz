@@ -2,6 +2,7 @@ const ROLES = require('./constants/roles')
 const Branch = require('./models/Branch')
 const User = require('./models/User')
 const TaskService = require('./services/TaskService')
+const UserService = require('./services/UserService')
 
 console.log('Gastro Ops')
 
@@ -11,9 +12,10 @@ const branch = new Branch('Kennys Vienna', 'Vienna Austria')
 
 const admin = new User('Admin', ROLES.ADMIN, null)
 const taskService = new TaskService()
+const userService = new UserService()
 
-const beyza = admin.createUser('Beyza', ROLES.BRANCH_MANAGER, branch)
-const kevin = admin.createUser('Kevin', ROLES.EMPLOYEE, branch)
+const beyza = userService.createUser(admin,'Beyza', ROLES.BRANCH_MANAGER, branch)
+const kevin = userService.createUser(admin, 'Kevin', ROLES.EMPLOYEE, branch)
 
 const branchTask = taskService.createTask(
   beyza,

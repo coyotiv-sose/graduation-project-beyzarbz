@@ -54,7 +54,13 @@ class Availability {
    branches: Branch[]
 }
 
-
+Branch "1" -- "0..*" User : employs
+Branch "1" -- "0..*" Task : has
+Branch "1..*" -- "0..*" Availability :  available at
+User "1" -- "0..*" Task : creates
+User "0..1" -- "0..*" Task : assigned to
+User "1" -- "0..*" Availability : has
+User "1" -- "0..*" Absence : has    
 
 
 @enduml

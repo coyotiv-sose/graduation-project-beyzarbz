@@ -1,0 +1,60 @@
+@startuml GastroOps
+class Branch {
+    name:  String
+    address: String
+    tasks: Task[]
+    users: User[]
+}
+
+class User {
+
+    name: String
+    role: String
+    branch: Branch
+    availableBranches: Branch[]
+    tasks: Task[]
+    availabilities: Availability[]
+    absences: Absence[]
+
+    completeTask(task: Task)
+    addAvailability(date, startTime, endTime, branches): Availability
+    addAbsence(type, startDate, endDate, reason): Absence
+
+}
+class Task {
+
+    title: String
+    description: String
+    startTime: String
+    endTime: String
+    priority: String 
+    branch: Branch
+    createdBy: User
+    status: String
+    assignedTo: User
+
+}
+
+class Absence {
+   user: User
+   type: String
+   startDate: String
+   endDate: String
+   reason: String
+   status: String
+
+}
+
+class Availability {
+
+   user: User
+   date: String
+   startTime: String
+   endTime: String
+   branches: Branch[]
+}
+
+
+
+
+@enduml

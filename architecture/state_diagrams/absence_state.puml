@@ -1,0 +1,7 @@
+@startuml Absence States
+[*] --> Pending : addAbsence()
+Pending --> Approved : approveAbsence()
+Pending --> Rejected : rejectAbsence()
+Approved --> [*]
+Rejected --> [*]
+@enduml

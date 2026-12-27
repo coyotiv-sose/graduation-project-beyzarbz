@@ -3,6 +3,9 @@ const Branch = require('./models/Branch')
 const User = require('./models/User')
 const TaskService = require('./services/TaskService')
 const UserService = require('./services/UserService')
+const AbsenceService = require('./services/AbsenceService')
+
+const absenceService = new AbsenceService()
 
 console.log('Gastro Ops')
 
@@ -66,3 +69,11 @@ console.log(branchTask.status === 'completed')
 console.log(branchTask2.assignedTo === beyza)
 console.log(beyza.tasks.includes(branchTask2))
 console.log(beyza.absences.includes(beyzaAbsence))
+
+// Absence approval
+console.log(absenceService.approveAbsence(beyza, beyzaAbsence) ===  false) // kendi izni
+console.log(absenceService.approveAbsence(beyza, kevinAbsence) === true) // şube yöneticisi
+console.log(absenceService.rejectAbsence(admin, kevinAbsence) === false)  // zaten onaylandı
+console.log(absenceService.rejectAbsence(admin, beyzaAbsence) === true)  // admin reddediyor
+console.log(kevinAbsence.status === 'approved')
+console.log(beyzaAbsence.status === 'rejected')

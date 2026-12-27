@@ -1,3 +1,5 @@
+const ABSENCE_STATUSES = require('../constants/absence-statuses')
+
 class Absence {
   constructor(user, type, startDate, endDate, reason) {
     this.user = user
@@ -5,7 +7,7 @@ class Absence {
     this.startDate = startDate
     this.endDate = endDate
     this.reason = reason
-    this.status = 'pending'
+    this.status = ABSENCE_STATUSES.PENDING
   }
 }
 

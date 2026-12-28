@@ -95,3 +95,13 @@ taskService.unassignTask(admin, branchTask, kevin)
 console.log(branchTask.status === 'completed')
 
 console.log (taskService.assignTask(admin, branchTask, beyza) === false) // completed task cannot be assigned
+
+const dailyTask = taskService.createTask( beyza, 'Clean the kitchen', 'Daily cleaning', '08:00', '09:00', 'high', branch)
+const graz = new Branch ('Kennys Graz', 'Graz Austria')
+const lena = userService.createUser(admin, 'Lena', ROLES.EMPLOYEE, graz)
+
+console.log(lena.completeTask(dailyTask) === false) // cannot complete task from another branch
+console.log(kevin.completeTask(dailyTask) === true) 
+console.log(dailyTask.status === 'completed')
+console.log(kevin.completeTask(dailyTask) === false) // cannot complete already completed task
+

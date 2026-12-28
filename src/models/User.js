@@ -15,9 +15,25 @@ class User {
 
 
   completeTask(selectedTask) {
-    if (selectedTask.assignedUsers.includes(this)) {
-      selectedTask.status = TASK_STATUSES.COMPLETED
+
+    if(selectedTask.status === TASK_STATUSES.COMPLETED) {
+      return false
     }
+
+    const isMyTask = selectedTask.assignedUsers.includes(this)
+
+    const isBranchTask =
+    selectedTask.assignedUsers.length === 0 && selectedTask.branch === this.branch
+
+    if (!isMyTask && !isBranchTask) {
+      console.log('You do not have permission to complete this task.')
+      return false
+    }
+
+    selectedTask.status = TASK_STATUSES.COMPLETED
+    selectedTask.completedBy = this
+
+    return true
   }
 
   addAvailability(date, startTime, endTime, branches) {

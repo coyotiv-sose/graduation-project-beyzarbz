@@ -11,6 +11,7 @@ class Task {
     this.createdBy = createdBy
     this.status = TASK_STATUSES.PENDING
     this.assignedUsers = []
+    this.completedBy = null
   }
 }
 

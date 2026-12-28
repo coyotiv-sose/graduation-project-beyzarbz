@@ -9,9 +9,8 @@ class Task {
     this.priority = priority
     this.branch = branch
     this.createdBy = createdBy
-
     this.status = TASK_STATUSES.PENDING
-    this.assignedTo = null
+    this.assignedUsers = []
   }
 }
 

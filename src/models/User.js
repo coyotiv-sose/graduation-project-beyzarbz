@@ -15,7 +15,7 @@ class User {
 
 
   completeTask(selectedTask) {
-    if (selectedTask.assignedTo === this) {
+    if (selectedTask.assignedUsers.includes(this)) {
       selectedTask.status = TASK_STATUSES.COMPLETED
     }
   }

@@ -23,7 +23,9 @@ class TaskService {
       return false
     }
 
-    selectedTask.assignedTo = selectedUser
+    if (!selectedTask.assignedUsers.includes(selectedUser)) {
+     selectedTask.assignedUsers.push(selectedUser)
+}
     selectedTask.status = TASK_STATUSES.ASSIGNED
 
     if (!selectedUser.tasks.includes(selectedTask)) {

@@ -62,11 +62,11 @@ console.log(assignedByBeyza === true)
 console.log(assignedByAdmin === true)
 console.log(assignedByKevin === false)
 
-console.log(branchTask.assignedTo === kevin)
+console.log(branchTask.assignedUsers.includes(kevin))
 console.log(kevin.tasks.includes(branchTask))
 console.log(branchTask.status === 'completed')
 
-console.log(branchTask2.assignedTo === beyza)
+console.log(branchTask2.assignedUsers.includes(beyza))
 console.log(beyza.tasks.includes(branchTask2))
 console.log(beyza.absences.includes(beyzaAbsence))
 
@@ -77,3 +77,9 @@ console.log(absenceService.rejectAbsence(admin, kevinAbsence) === false)  // zat
 console.log(absenceService.rejectAbsence(admin, beyzaAbsence) === true)  // admin reddediyor
 console.log(kevinAbsence.status === 'approved')
 console.log(beyzaAbsence.status === 'rejected')
+
+// Reassigning a task
+taskService.assignTask(admin, branchTask2, kevin)
+console.log(branchTask2.assignedUsers.includes(kevin))
+console.log(kevin.tasks.includes(branchTask2))
+console.log(beyza.tasks.includes(branchTask2))

@@ -34,6 +34,29 @@ class TaskService {
 
     return true
   }
+
+  unassignTask(actor, selectedTask, selectedUser) {
+    if (!(permissionService.canManageBranch(actor, selectedTask.branch))){
+
+      console.log('You do not have permission to unassign this task.')
+      return false
+
+    }
+
+    if (!selectedTask.assignedUsers.includes(selectedUser)) {
+      console.log('This user is not assigned to this task.')
+      return false
+    }
+
+    selectedTask.assignedUsers = selectedTask.assignedUsers.filter(user => user !== selectedUser)
+    selectedUser.tasks = selectedUser.tasks.filter(task => task !== selectedTask)
+
+    if(selectedTask.assignedUsers.length === 0) {
+      selectedTask.status = TASK_STATUSES.PENDING
+    }
+
+    return true 
+  }
 }
 
 module.exports = TaskService

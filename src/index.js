@@ -83,3 +83,9 @@ taskService.assignTask(admin, branchTask2, kevin)
 console.log(branchTask2.assignedUsers.includes(kevin))
 console.log(kevin.tasks.includes(branchTask2))
 console.log(beyza.tasks.includes(branchTask2))
+
+// Unassigning a task
+taskService.unassignTask(admin, branchTask2, kevin)
+console.log(!branchTask2.assignedUsers.includes(kevin))
+console.log(!kevin.tasks.includes(branchTask2))
+console.log(beyza.tasks.includes(branchTask2))

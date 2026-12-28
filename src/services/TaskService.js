@@ -23,6 +23,11 @@ class TaskService {
       return false
     }
 
+    if (selectedTask.status === TASK_STATUSES.COMPLETED) {
+      console.log('Cannot assign a completed task.')
+      return false
+    }
+
     if (!selectedTask.assignedUsers.includes(selectedUser)) {
      selectedTask.assignedUsers.push(selectedUser)
 }
@@ -31,6 +36,8 @@ class TaskService {
     if (!selectedUser.tasks.includes(selectedTask)) {
       selectedUser.tasks.push(selectedTask)
     }
+
+    
 
     return true
   }
@@ -41,6 +48,11 @@ class TaskService {
       console.log('You do not have permission to unassign this task.')
       return false
 
+    }
+
+    if (selectedTask.status === TASK_STATUSES.COMPLETED) {
+      console.log('Cannot unassign a completed task.')
+      return false
     }
 
     if (!selectedTask.assignedUsers.includes(selectedUser)) {

@@ -89,3 +89,9 @@ taskService.unassignTask(admin, branchTask2, kevin)
 console.log(!branchTask2.assignedUsers.includes(kevin))
 console.log(!kevin.tasks.includes(branchTask2))
 console.log(beyza.tasks.includes(branchTask2))
+
+// Unassigning a completed task
+taskService.unassignTask(admin, branchTask, kevin)
+console.log(branchTask.status === 'completed')
+
+console.log (taskService.assignTask(admin, branchTask, beyza) === false) // completed task cannot be assigned

@@ -122,3 +122,5 @@ console.log(kevin.shifts.includes(newShift)) // should be true, shift added to u
 console.log(scheduleService.createShift(kevin, kevin, branch, '2026-09-01', '16:00', '00:00') === null)
 
 console.log(newShift.date === '2026-09-01')
+
+console.log(scheduleService.createShift(beyza, kevin, branch, '2026-09-06', '08:00', '16:00') === null) // Kevin is absent on this date

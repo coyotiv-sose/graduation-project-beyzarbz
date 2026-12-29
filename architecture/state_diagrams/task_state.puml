@@ -2,5 +2,7 @@
 [*] --> Pending : createTask()
 Pending --> Assigned : assignTask()
 Assigned --> Completed : completeTask()
+Assigned --> Pending : unassignTask()
+Pending --> Completed : completeTask()
 Completed --> [*]
 @enduml

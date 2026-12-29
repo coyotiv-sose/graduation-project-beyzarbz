@@ -16,7 +16,7 @@ class User {
     availabilities: Availability[]
     absences: Absence[]
 
-    completeTask(task: Task)
+    completeTask(task: Task): Boolean
     addAvailability(date, startTime, endTime, branches): Availability
     addAbsence(type, startDate, endDate, reason): Absence
 
@@ -32,6 +32,7 @@ class Task {
     createdBy: User
     status: String
     assignedUsers: User[]
+    completedBy: User
 
 }
 

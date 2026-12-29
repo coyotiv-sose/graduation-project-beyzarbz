@@ -4,8 +4,10 @@ const User = require('./models/User')
 const TaskService = require('./services/TaskService')
 const UserService = require('./services/UserService')
 const AbsenceService = require('./services/AbsenceService')
+const ScheduleService = require('./services/ScheduleService')
 
 const absenceService = new AbsenceService()
+const scheduleService = new ScheduleService()
 
 console.log('Gastro Ops')
 
@@ -111,3 +113,12 @@ console.log (openTasks.length === 1)
 console.log(openTasks.includes(branchTask2) === true) // dailyTask is completed, should not be included
 console.log(branch.tasks.length === 3)
 
+
+const newShift = scheduleService.createShift(beyza, kevin, branch, '2026-09-01', '08:00', '16:00')
+console.log(newShift !== null) // should be true, shift created successfully
+console.log(branch.shifts.includes(newShift))// should be true, shift added to branch
+console.log(kevin.shifts.includes(newShift)) // should be true, shift added to user
+
+console.log(scheduleService.createShift(kevin, kevin, branch, '2026-09-01', '16:00', '00:00') === null)
+
+console.log(newShift.date === '2026-09-01')

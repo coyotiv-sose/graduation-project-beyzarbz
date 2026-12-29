@@ -11,6 +11,7 @@ class User {
     this.tasks = []
     this.availabilities = []
     this.absences = []
+    this.shifts = []
   }
 
 

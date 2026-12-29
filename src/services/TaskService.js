@@ -69,6 +69,11 @@ class TaskService {
 
     return true 
   }
-}
 
+  getOpenTasks (branch) {
+
+    return branch.tasks.filter(task => task.status !== TASK_STATUSES.COMPLETED) // Return tasks that are not completed
+  
+}
+}
 module.exports = TaskService

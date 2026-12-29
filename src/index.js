@@ -105,3 +105,9 @@ console.log(kevin.completeTask(dailyTask) === true)
 console.log(dailyTask.status === 'completed')
 console.log(kevin.completeTask(dailyTask) === false) // cannot complete already completed task
 
+const openTasks = taskService.getOpenTasks(branch)
+console.log(openTasks.map(task => task.title)) // should return tasks that are not completed
+console.log (openTasks.length === 1) 
+console.log(openTasks.includes(branchTask2) === true) // dailyTask is completed, should not be included
+console.log(branch.tasks.length === 3)
+

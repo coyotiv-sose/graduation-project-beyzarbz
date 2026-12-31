@@ -21,8 +21,25 @@ class ScheduleService {
 
     )
 
+    if ( endTime <= startTime) {
+        console.log('End time must be after start time.')
+        return null
+    }
+
     if ( isAbsent) {
         console.log('Cannot create shift for user who is absent on this date.')
+        return null
+    }
+
+    const hasOverlap = user.shifts.some(shift =>
+        shift.date === date &&
+        ((startTime >= shift.startTime && startTime < shift.endTime) ||
+        (endTime > shift.startTime && endTime <= shift.endTime) ||
+        (startTime <= shift.startTime && endTime >= shift.endTime))
+    )
+
+    if (hasOverlap) {
+        console.log('Cannot create overlapping shifts for the same user.')
         return null
     }
 

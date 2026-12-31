@@ -124,3 +124,9 @@ console.log(scheduleService.createShift(kevin, kevin, branch, '2026-09-01', '16:
 console.log(newShift.date === '2026-09-01')
 
 console.log(scheduleService.createShift(beyza, kevin, branch, '2026-09-06', '08:00', '16:00') === null) // Kevin is absent on this date
+
+console.log(scheduleService.createShift(beyza, kevin, branch, '2026-09-01', '14:00', '20:00') === null) // Overlapping shift for Kevin on this date
+
+console.log(scheduleService.createShift(beyza, kevin, branch, '2026-09-01', '16:00', '20:00') !== null) 
+
+console.log(scheduleService.createShift(beyza, kevin, branch, '2026-09-02', '18:00', '02:00') === null) // End time is before start time
